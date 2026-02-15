@@ -42,6 +42,18 @@ export const AuthProvider = ({ children }: any) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (session) {
+      try {
+        if (typeof window !== "undefined" && window.location.pathname !== "/home") {
+          window.location.replace("/home");
+        }
+      } catch (err) {
+        console.error("Redirect error:", err);
+      }
+    }
+  }, [session]);
+
   const signInUser = async (email: string, password: string) => {
     // Implement sign-in logic here
     console.log("Signing in user");
@@ -67,6 +79,14 @@ export const AuthProvider = ({ children }: any) => {
       };
     }
   };
+  const signInUsingGoogle = async () => {
+    console.log("SignIn using Google");
+    try {
+      return await supabase.auth.signInWithOAuth({ provider: "google" });
+    } catch (err) {
+      console.error("Error with Google sign-in:", err);
+      return { error: err };
+    } };
 
   const signOut = async () => {
     // Implement sign-out logic here
@@ -122,6 +142,7 @@ export const AuthProvider = ({ children }: any) => {
       signOut,
       signUpUsingEmailPassword,
       signUpUsingGoogle,
+      signInUsingGoogle,
     }),
     [session],
   );

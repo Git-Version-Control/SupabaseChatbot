@@ -67,7 +67,7 @@ export const useDocument = (): UseDocumentReturn => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
         setUploadMessage({ type: 'error', text: 'You must be logged in to upload documents' });
-        setIsUploading(false);
+        setIsUploading(false); 
         return;
       }
 

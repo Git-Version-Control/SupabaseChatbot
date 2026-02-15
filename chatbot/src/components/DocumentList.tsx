@@ -11,7 +11,7 @@ const DocumentList = () => {
   return (
     <div>
       {/* Document List */}
-      <div style={{ marginTop: "32px" }}>
+      <div>
         <h2 style={{ marginBottom: "16px", fontSize: "18px", fontWeight: 600 }}>Documents</h2>
         
         {isLoading ? (
